@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TerraLingua | Language Immersion Travel</title>
+<meta name="description" content="Skip the classroom. TerraLingua pairs you with a native-speaking local guide for curated trips where every interaction becomes a language lesson.">
+
+<!-- Google Analytics (GA4) - Replace G-XXXXXXXXXX with your actual Measurement ID -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-XXXXXXXXXX', { send_page_view: true });
+
+function trackEvent(action, label, value) {
+  gtag('event', action, { 'event_category': 'engagement', 'event_label': label, 'value': value || 1 });
+}
+
+// Scroll depth tracking
+let scrollDepthsTracked = new Set();
+document.addEventListener('scroll', function() {
+  const pct = Math.round((window.scrollY + window.innerHeight) / document.documentElement.scrollHeight * 100);
+  [25, 50, 75, 90, 100].forEach(function(d) {
+    if (pct >= d && !scrollDepthsTracked.has(d)) { scrollDepthsTracked.add(d); trackEvent('scroll_depth', d + '%', d); }
+  });
+});
+
+// CTA tracking
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('a[href^="#"]').forEach(function(l) {
+    l.addEventListener('click', function() { trackEvent('nav_click', this.getAttribute('href').replace('#',''), 1); });
+  });
+  document.querySelectorAll('.btn-primary, .btn-outline, [href="#waitlist"]').forEach(function(b) {
+    b.addEventListener('click', function() { trackEvent('cta_click', this.innerText.trim().substring(0,40), 1); });
+  });
+});
+</script>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','-apple-system','sans-serif']},animation:{'float':'float 6s ease-in-out infinite','fade-in':'fadeIn 0.8s ease-out forwards','slide-up':'slideUp 0.6s ease-out forwards'},keyframes:{float:{'0%,100%':{transform:'translateY(0px)'},'50%':{transform:'translateY(-10px)'}},fadeIn:{'0%':{opacity:'0'},'100%':{opacity:'1'}},slideUp:{'0%':{opacity:'0',transform:'translateY(30px)'},'100%':{opacity:'1',transform:'translateY(0)'}}}}}}}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>*{font-family:'Inter',system-ui,-apple-system,sans-serif}html{scroll-behavior:smooth}body{background-color:#fefcf8}.card-hover{transition:all .35s cubic-bezier(.25,.46,.45,.94)}.card-hover:hover{transform:translateY(-10px);box-shadow:0 25px 30px -12px rgba(0,0,0,.15)}.btn-primary{transition:all .25s ease}.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 20px -8px rgba(217,119,6,.3)}.btn-outline{transition:all .25s ease}.btn-outline:hover{transform:translateY(-2px)}.stagger-1{animation-delay:.1s}.stagger-2{animation-delay:.2s}.stagger-3{animation-delay:.3s}.stagger-4{animation-delay:.15s}.img-zoom{overflow:hidden}.img-zoom img{transition:transform .6s cubic-bezier(.25,.46,.45,.94)}.img-zoom:hover img{transform:scale(1.08)}::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#f1f1f1}::-webkit-scrollbar-thumb{background:#d97706;border-radius:4px}::-webkit-scrollbar-thumb:hover{background:#b45309}</style>
+</head>
+<body class="antialiased">
+<nav class="fixed w-full z-50 bg-white/95 backdrop-blur-lg border-b border-amber-100/60 shadow-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center justify-between">
+<a href="#" class="flex items-center gap-2.5 group"><div class="w-9 h-9 bg-gradient-to-br from-amber-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-md group-hover:shadow-lg"><span class="text-white text-lg font-bold">TL</span></div><span class="text-xl font-bold text-gray-800 tracking-tight">Terra<span class="text-amber-600">Lingua</span></span></a>
+<div class="hidden md:flex items-center space-x-8"><a href="#how-it-works" class="text-gray-600 hover:text-amber-600 font-medium text-sm">How It Works</a><a href="#destinations" class="text-gray-600 hover:text-amber-600 font-medium text-sm">Destinations</a><a href="#for-guides" class="text-gray-600 hover:text-amber-600 font-medium text-sm">For Guides</a><a href="#testimonials" class="text-gray-600 hover:text-amber-600 font-medium text-sm">Testimonials</a></div>
+<a href="#waitlist" class="bg-amber-500 hover:bg-amber-600 text-white px-5 sm:px-7 py-2.5 rounded-full font-semibold text-sm btn-primary shadow-sm"><i class="fas fa-paper-plane mr-1.5 text-xs"></i> Join Waitlist</a>
+</div></nav>
+
+<section class="relative min-h-screen flex items-center overflow-hidden">
+<div class="absolute inset-0"><img src="images/hero-bg.jpg" alt="Travellers with local guides" class="w-full h-full object-cover animate-fade-in" onerror="this.parentElement.style.background='linear-gradient(135deg,#1a0a00 0%,#2d1810 30%,#064e3b 100%)'"><div class="absolute inset-0 bg-gradient-to-r from-gray-900/80 via-gray-900/50 to-emerald-900/60"></div><div class="absolute inset-0 bg-gradient-to-t from-gray-900/60 via-transparent to-transparent"></div></div>
+<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 sm:py-40 text-center w-full">
+<div class="animate-fade-in"><div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md rounded-full px-4 sm:px-5 py-2 mb-6 sm:mb-8 border border-white/20"><span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span><span class="text-amber-300 text-xs sm:text-sm font-medium">Now launching &mdash; early access open</span></div></div>
+<h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold text-white leading-[1.1] mb-4 sm:mb-6 animate-slide-up">Learn a Language<br><span class="text-amber-400">By Living It</span></h1>
+<p class="text-white/80 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed animate-slide-up stagger-2">Skip the classroom. TerraLingua pairs you with a <strong class="text-white">native-speaking local guide</strong> for a curated trip where every interaction becomes a lesson &mdash; ordering coffee, haggling at the market, navigating the city.</p>
+<div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center animate-slide-up stagger-3"><a href="#waitlist" class="bg-amber-500 hover:bg-amber-600 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-semibold text-base sm:text-lg btn-primary shadow-lg shadow-amber-500/25">Get Early Access <i class="fas fa-arrow-right ml-2 text-sm"></i></a><a href="#how-it-works" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-semibold text-base sm:text-lg backdrop-blur-md btn-outline"><i class="fas fa-play-circle mr-2"></i> See How It Works</a></div>
+<div class="mt-12 sm:mt-16 flex flex-wrap items-center justify-center gap-5 sm:gap-10 text-white/70 text-xs sm:text-sm animate-fade-in stagger-4"><span><i class="fas fa-check-circle text-emerald-400 mr-1"></i>1-on-1 Native Guides</span><span><i class="fas fa-check-circle text-emerald-400 mr-1"></i>Real Context Practice</span><span><i class="fas fa-check-circle text-emerald-400 mr-1"></i>3&ndash;14 Day Trips</span><span><i class="fas fa-check-circle text-emerald-400 mr-1"></i>150+ Guides Worldwide</span></div>
+</div>
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-float"><a href="#how-it-works" class="text-white/50 hover:text-white/80"><i class="fas fa-chevron-down text-2xl"></i></a></div>
+</section>
+
+<section id="how-it-works" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-14 sm:mb-20"><span class="text-amber-500 font-semibold text-xs sm:text-sm tracking-[0.2em] uppercase bg-amber-50 px-4 py-1.5 rounded-full">How It Works</span><h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mt-4 sm:mt-5 leading-tight">Your Immersion,<br><span class="text-amber-600">Three Simple Steps</span></h2><p class="text-gray-500 text-base sm:text-lg max-w-xl mx-auto mt-4">From booking to bon voyage &mdash; here&rsquo;s how your language immersion trip unfolds.</p></div>
+<div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+<div class="bg-white rounded-3xl p-7 sm:p-10 card-hover border border-amber-100/60 animate-slide-up stagger-1"><div class="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center mb-6 sm:mb-8"><span class="text-2xl font-bold text-amber-600">1</span></div><h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Choose Your Trip</h3><p class="text-gray-500 leading-relaxed">Pick a destination and language. From Tokyo&rsquo;s neon streets to Barcelona&rsquo;s beaches, we&rsquo;ve got curated immersion packages from 3 to 14 days.</p><div class="mt-6 flex flex-wrap gap-2"><span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full font-medium">Tokyo</span><span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full font-medium">Barcelona</span><span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full font-medium">Bangkok</span></div></div>
+<div class="bg-white rounded-3xl p-7 sm:p-10 card-hover border border-amber-100/60 animate-slide-up stagger-2"><div class="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center mb-6 sm:mb-8"><span class="text-2xl font-bold text-amber-600">2</span></div><h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Meet Your Guide</h3><p class="text-gray-500 leading-relaxed">Get matched with a vetted native-speaking local guide who doubles as your conversational coach, cultural companion, and new friend.</p><div class="mt-6 flex items-center gap-2 text-sm text-gray-500"><i class="fas fa-user-check text-emerald-500"></i><span>100% vetted native speakers</span></div></div>
+<div class="bg-white rounded-3xl p-7 sm:p-10 card-hover border border-amber-100/60 animate-slide-up stagger-3"><div class="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center mb-6 sm:mb-8"><span class="text-2xl font-bold text-amber-600">3</span></div><h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Learn in Real Life</h3><p class="text-gray-500 leading-relaxed">Order tapas in Spanish, bargain at Chatuchak in Thai, navigate Shibuya in Japanese &mdash; all while exploring with expert guidance by your side.</p><div class="mt-6 text-amber-600 text-sm font-semibold"><i class="fas fa-sparkles mr-1"></i>Real results from day one</div></div>
+</div>
+<div class="mt-16 sm:mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 bg-white rounded-3xl p-6 sm:p-10 border border-amber-100/60 shadow-sm">
+<div class="text-center"><div class="text-3xl sm:text-4xl font-bold text-amber-600">12+</div><div class="text-gray-500 text-sm mt-1">Destinations</div></div>
+<div class="text-center"><div class="text-3xl sm:text-4xl font-bold text-amber-600">150+</div><div class="text-gray-500 text-sm mt-1">Native Guides</div></div>
+<div class="text-center"><div class="text-3xl sm:text-4xl font-bold text-amber-600">1K+</div><div class="text-gray-500 text-sm mt-1">Happy Travellers</div></div>
+<div class="text-center"><div class="text-3xl sm:text-4xl font-bold text-amber-600">4.9</div><div class="text-gray-500 text-sm mt-1">Avg. Rating</div></div>
+</div></div></section>
+
+<section id="destinations" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-amber-50/40 via-white to-amber-50/20">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-14 sm:mb-20"><span class="text-amber-500 font-semibold text-xs sm:text-sm tracking-[0.2em] uppercase bg-amber-50 px-4 py-1.5 rounded-full">Destinations</span><h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mt-4 sm:mt-5 leading-tight">Where Will Your<br><span class="text-amber-600">Next Adventure Take You?</span></h2><p class="text-gray-500 text-base sm:text-lg max-w-xl mx-auto mt-4">Immerse yourself in language and culture across these incredible cities.</p></div>
+<div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+<div class="rounded-3xl overflow-hidden card-hover bg-white border border-amber-100/60 group">
+<div class="img-zoom relative h-56 sm:h-64"><img src="images/tokyo.jpg" alt="Tokyo" class="w-full h-full object-cover" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,#e11d48 0%,#ea580c 100%)';this.style.display='none'"><div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div><div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-bold text-rose-600 shadow-sm"><i class="fas fa-language mr-1"></i> 日本語</div></div>
+<div class="p-5 sm:p-7"><div class="flex items-center justify-between mb-2"><h3 class="text-xl font-bold text-gray-900">Tokyo 🇯🇵</h3><div class="flex text-amber-400 text-xs"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div></div><p class="text-gray-500 text-sm leading-relaxed mb-4">Navigate Shibuya&rsquo;s scramble crossing, order authentic ramen, explore ancient temples &mdash; all while picking up Japanese from a local Tokyoite.</p><div class="flex items-center justify-between"><div class="flex items-center gap-1.5 text-gray-400 text-xs"><i class="fas fa-map-pin"></i><span>32 local guides</span></div><span class="text-amber-600 font-semibold text-sm">From $899</span></div></div></div>
+<div class="rounded-3xl overflow-hidden card-hover bg-white border border-amber-100/60 group">
+<div class="img-zoom relative h-56 sm:h-64"><img src="images/barcelona.jpg" alt="Barcelona" class="w-full h-full object-cover" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,#f59e0b 0%,#dc2626 100%)';this.style.display='none'"><div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div><div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-bold text-red-500 shadow-sm"><i class="fas fa-language mr-1"></i> Espa&ntilde;ol</div></div>
+<div class="p-5 sm:p-7"><div class="flex items-center justify-between mb-2"><h3 class="text-xl font-bold text-gray-900">Barcelona 🇪🇸</h3><div class="flex text-amber-400 text-xs"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div><p class="text-gray-500 text-sm leading-relaxed mb-4">Savor tapas at La Boqueria, explore Gaud&iacute;&rsquo;s masterpieces, and bargain at local markets &mdash; en espa&ntilde;ol with a native Barcelonan.</p><div class="flex items-center justify-between"><div class="flex items-center gap-1.5 text-gray-400 text-xs"><i class="fas fa-map-pin"></i><span>45 local guides</span></div><span class="text-amber-600 font-semibold text-sm">From $749</span></div></div></div>
+<div class="rounded-3xl overflow-hidden card-hover bg-white border border-amber-100/60 group">
+<div class="img-zoom relative h-56 sm:h-64"><img src="images/bangkok.jpg" alt="Bangkok" class="w-full h-full object-cover" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,#10b981 0%,#0891b2 100%)';this.style.display='none'"><div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div><div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-bold text-emerald-600 shadow-sm"><i class="fas fa-language mr-1"></i> ไทย</div></div>
+<div class="p-5 sm:p-7"><div class="flex items-center justify-between mb-2"><h3 class="text-xl font-bold text-gray-900">Bangkok 🇹🇭</h3><div class="flex text-amber-400 text-xs"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div></div><p class="text-gray-500 text-sm leading-relaxed mb-4">Haggle at Chatuchak market, order sizzling street food, explore golden temples &mdash; all while learning Thai from a local Bangkokian.</p><div class="flex items-center justify-between"><div class="flex items-center gap-1.5 text-gray-400 text-xs"><i class="fas fa-map-pin"></i><span>28 local guides</span></div><span class="text-amber-600 font-semibold text-sm">From $649</span></div></div></div>
+</div>
+<div class="text-center mt-10 sm:mt-12"><a href="#waitlist" class="text-amber-600 hover:text-amber-700 font-semibold inline-flex items-center gap-2 text-sm sm:text-base transition-colors group">View All 12+ Destinations <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i></a></div></div></section>
+
+<section id="testimonials" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-14 sm:mb-20"><span class="text-amber-500 font-semibold text-xs sm:text-sm tracking-[0.2em] uppercase bg-amber-50 px-4 py-1.5 rounded-full">Testimonials</span><h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mt-4 sm:mt-5 leading-tight">What Our<br><span class="text-amber-600">Travellers Say</span></h2></div>
+<div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+<div class="bg-white rounded-3xl p-6 sm:p-8 card-hover border border-amber-100/60"><div class="flex text-amber-400 mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="text-gray-600 leading-relaxed mb-6 text-sm sm:text-base">&ldquo;I spent a week in Barcelona with Maria as my guide. After just 3 days I was ordering tapas in Spanish without thinking. Way more effective than Duolingo!&rdquo;</p><div class="flex items-center gap-3"><div class="w-10 h-10 bg-gradient-to-br from-amber-200 to-amber-400 rounded-full flex items-center justify-center text-white font-bold text-sm">SK</div><div><div class="font-semibold text-gray-900 text-sm">Sarah K.</div><div class="text-gray-400 text-xs">Barcelona, 7-day immersion</div></div></div></div>
+<div class="bg-white rounded-3xl p-6 sm:p-8 card-hover border border-amber-100/60"><div class="flex text-amber-400 mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="text-gray-600 leading-relaxed mb-6 text-sm sm:text-base">&ldquo;As a nomad who&rsquo;s been learning Japanese for years, this was the breakthrough I needed. My guide tailored everything to my level. Life-changing trip.&rdquo;</p><div class="flex items-center gap-3"><div class="w-10 h-10 bg-gradient-to-br from-rose-200 to-rose-400 rounded-full flex items-center justify-center text-white font-bold text-sm">MJ</div><div><div class="font-semibold text-gray-900 text-sm">Marcus J.</div><div class="text-gray-400 text-xs">Tokyo, 14-day immersion</div></div></div></div>
+<div class="bg-white rounded-3xl p-6 sm:p-8 card-hover border border-amber-100/60"><div class="flex text-amber-400 mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div><p class="text-gray-600 leading-relaxed mb-6 text-sm sm:text-base">&ldquo;Bangkok was incredible! My guide took me to spots I&rsquo;d never find on my own. I learned enough Thai to navigate the whole city. Already booking my next trip!&rdquo;</p><div class="flex items-center gap-3"><div class="w-10 h-10 bg-gradient-to-br from-emerald-200 to-emerald-400 rounded-full flex items-center justify-center text-white font-bold text-sm">AL</div><div><div class="font-semibold text-gray-900 text-sm">Aisha L.</div><div class="text-gray-400 text-xs">Bangkok, 10-day immersion</div></div></div></div>
+</div></div></section>
+
+<section id="for-guides" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white to-amber-50/30">
+<div class="max-w-7xl mx-auto">
+<div class="grid md:grid-cols-2 gap-10 sm:gap-16 items-center">
+<div><span class="text-amber-500 font-semibold text-xs sm:text-sm tracking-[0.2em] uppercase bg-amber-50 px-4 py-1.5 rounded-full">For Local Guides</span><h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mt-4 sm:mt-6 mb-4 sm:mb-6 leading-tight">Share Your City.<br><span class="text-amber-600">Teach Your Language.</span></h2><p class="text-gray-500 leading-relaxed mb-6 sm:mb-8 text-base sm:text-lg">Are you a native speaker who loves your city? Become a TerraLingua guide. We handle the bookings, you do what you love &mdash; showing travellers your world while teaching them your language.</p><ul class="space-y-4 sm:space-y-5 mb-8 sm:mb-10"><li class="flex items-start gap-3 sm:gap-4"><div class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fas fa-calendar-check text-emerald-600 text-sm"></i></div><div><span class="text-gray-800 font-semibold">Set your own schedule</span><p class="text-gray-500 text-sm">Guide when it suits you &mdash; weekends, evenings, or full-time.</p></div></li><li class="flex items-start gap-3 sm:gap-4"><div class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fas fa-wallet text-emerald-600 text-sm"></i></div><div><span class="text-gray-800 font-semibold">Competitive pay</span><p class="text-gray-500 text-sm">Keep 80% of each booking &mdash; earn well doing what you love.</p></div></li><li class="flex items-start gap-3 sm:gap-4"><div class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fas fa-graduation-cap text-emerald-600 text-sm"></i></div><div><span class="text-gray-800 font-semibold">Training &amp; support</span><p class="text-gray-500 text-sm">We&rsquo;ll help you become a great language teacher with our toolkit.</p></div></li></ul><a href="#waitlist" class="bg-amber-500 hover:bg-amber-600 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-semibold text-sm sm:text-base btn-primary shadow-lg shadow-amber-500/20 inline-flex items-center gap-2">Become a Guide <i class="fas fa-arrow-right text-xs"></i></a></div>
+<div class="relative"><div class="rounded-3xl overflow-hidden shadow-xl"><img src="images/guide.jpg" alt="Local guide" class="w-full h-[400px] sm:h-[500px] object-cover" loading="lazy" onerror="this.parentElement.parentElement.style.background='linear-gradient(135deg,#fef3c7 0%,#fde68a 100%)';this.parentElement.parentElement.innerHTML='<div class=\"flex items-center justify-center h-[400px] sm:h-[500px]\"><span class=\"text-8xl\">&#x1f5e3;&#xfe0f;</span></div>'"></div><div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-lg px-5 py-4 border border-amber-100"><div class="flex items-center gap-2"><i class="fas fa-users text-amber-500"></i><span class="font-bold text-gray-900">150+</span><span class="text-gray-500 text-sm">guides worldwide</span></div></div><div class="absolute -top-4 -right-4 bg-amber-500 rounded-2xl shadow-lg px-5 py-3 text-white text-sm font-semibold"><i class="fas fa-star mr-1"></i> 4.9 avg rating</div></div>
+</div></div></section>
+
+<section id="waitlist" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-amber-900 via-stone-800 to-emerald-900"></div>
+<div class="absolute inset-0 opacity-10" style="background-image:url('data:image/svg+xml,%3Csvg viewBox=%220 0 400 400%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E')"></div>
+<div class="absolute top-20 left-10 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl"></div>
+<div class="absolute bottom-20 right-10 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
+<div class="relative z-10 max-w-3xl mx-auto text-center">
+<div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 sm:px-5 py-2 mb-6 sm:mb-8 border border-white/20"><span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span><span class="text-emerald-300 text-xs sm:text-sm font-medium">Limited early-bird spots available</span></div>
+<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight">Ready to Learn a Language<br><span class="text-amber-400">the Real Way?</span></h2>
+<p class="text-white/70 text-base sm:text-lg mb-8 sm:mb-10 max-w-xl mx-auto">We&rsquo;re launching soon. Join the waitlist and be the first to book an immersion trip &mdash; plus get <strong class="text-white">exclusive early-bird pricing</strong>.</p>
+<form id="waitlist-form" class="flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-lg mx-auto" onsubmit="handleWaitlistSubmit(event)">
+<div class="flex-1 relative"><i class="fas fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-white/40 text-sm"></i><input type="email" id="waitlist-email" placeholder="Enter your email" required class="w-full pl-10 pr-4 sm:pr-6 py-3.5 sm:py-4 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm sm:text-base"></div>
+<button type="submit" id="waitlist-submit-btn" class="bg-amber-500 hover:bg-amber-600 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-semibold text-sm sm:text-base btn-primary shadow-lg shadow-amber-500/25 whitespace-nowrap flex items-center justify-center gap-2">Join Waitlist <i class="fas fa-paper-plane text-xs"></i></button>
+</form>
+<div id="waitlist-success" class="hidden bg-white/10 backdrop-blur-sm rounded-2xl p-6 max-w-lg mx-auto border border-emerald-400/30"><i class="fas fa-check-circle text-emerald-400 text-3xl mb-3"></i><p class="text-white font-semibold text-lg">You&rsquo;re on the list!</p><p class="text-white/60 text-sm mt-1">We&rsquo;ll be in touch soon with early-bird details.</p></div>
+<p class="text-white/40 text-xs sm:text-sm mt-4"><i class="fas fa-shield-alt mr-1"></i> No spam. Unsubscribe anytime.</p>
+<div class="mt-10 sm:mt-14 flex flex-wrap justify-center gap-4 sm:gap-8 text-white/50 text-xs sm:text-sm"><span><i class="fas fa-tag text-amber-400 mr-1"></i>Early-bird pricing</span><span><i class="fas fa-crown text-amber-400 mr-1"></i>Priority booking</span><span><i class="fas fa-gift text-amber-400 mr-1"></i>Free guide welcome kit</span></div>
+</div></section>
+
+<footer class="bg-gray-900 text-white/60 py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+<div class="max-w-7xl mx-auto">
+<div class="grid sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12 mb-10 sm:mb-14">
+<div class="sm:col-span-2 md:col-span-1"><div class="flex items-center gap-2.5 mb-4"><div class="w-9 h-9 bg-gradient-to-br from-amber-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-md"><span class="text-white text-lg font-bold">TL</span></div><span class="text-xl font-bold text-white">Terra<span class="text-amber-400">Lingua</span></span></div><p class="text-white/50 text-sm leading-relaxed max-w-xs">Language immersion through travel. Connect with native guides and learn by living it.</p></div>
+<div><h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Quick Links</h4><ul class="space-y-2.5"><li><a href="#how-it-works" class="text-white/50 hover:text-white text-sm">How It Works</a></li><li><a href="#destinations" class="text-white/50 hover:text-white text-sm">Destinations</a></li><li><a href="#for-guides" class="text-white/50 hover:text-white text-sm">For Guides</a></li><li><a href="#testimonials" class="text-white/50 hover:text-white text-sm">Testimonials</a></li></ul></div>
+<div><h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Support</h4><ul class="space-y-2.5"><li><a href="#" class="text-white/50 hover:text-white text-sm">Help Center</a></li><li><a href="#" class="text-white/50 hover:text-white text-sm">Safety</a></li><li><a href="#" class="text-white/50 hover:text-white text-sm">Cancellations</a></li><li><a href="#" class="text-white/50 hover:text-white text-sm">Contact Us</a></li></ul></div>
+<div><h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Legal</h4><ul class="space-y-2.5"><li><a href="#" class="text-white/50 hover:text-white text-sm">Privacy Policy</a></li><li><a href="#" class="text-white/50 hover:text-white text-sm">Terms of Service</a></li><li><a href="#" class="text-white/50 hover:text-white text-sm">Cookie Policy</a></li></ul></div>
+</div>
+<hr class="border-white/10 mb-8">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6"><p class="text-sm text-white/40">&copy; 2025 TerraLingua. All rights reserved.</p><div class="flex items-center gap-4"><a href="#" class="w-9 h-9 bg-white/5 hover:bg-white/10 rounded-full flex items-center justify-center text-white/40 hover:text-white"><i class="fab fa-instagram"></i></a><a href="#" class="w-9 h-9 bg-white/5 hover:bg-white/10 rounded-full flex items-center justify-center text-white/40 hover:text-white"><i class="fab fa-twitter"></i></a><a href="#" class="w-9 h-9 bg-white/5 hover:bg-white/10 rounded-full flex items-center justify-center text-white/40 hover:text-white"><i class="fab fa-tiktok"></i></a><a href="#" class="w-9 h-9 bg-white/5 hover:bg-white/10 rounded-full flex items-center justify-center text-white/40 hover:text-white"><i class="fab fa-linkedin-in"></i></a></div></div></div></footer>
+
+<script>
+// Waitlist form handler with GA4 tracking + API submission
+async function handleWaitlistSubmit(e) {
+  e.preventDefault();
+  const email = document.getElementById('waitlist-email').value.trim();
+  if (!email) return;
+  
+  // Track the signup event in GA4
+  if (typeof gtag !== 'undefined') {
+    gtag('event', 'waitlist_signup', { 'event_category': 'conversion', 'event_label': email, 'value': 1 });
+  }
+  
+  // Submit to API backend
+  try {
+    const resp = await fetch('/api/waitlist', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, source: 'landing-page', timestamp: new Date().toISOString() })
+    });
+    if (!resp.ok) throw new Error('API error');
+  } catch(err) {
+    // Fallback: store locally
+    try {
+      const signups = JSON.parse(localStorage.getItem('tl_waitlist') || '[]');
+      signups.push({ email, timestamp: new Date().toISOString() });
+      localStorage.setItem('tl_waitlist', JSON.stringify(signups));
+    } catch(e) {}
+  }
+  
+  // Show success
+  document.getElementById('waitlist-form').style.display = 'none';
+  document.getElementById('waitlist-success').classList.remove('hidden');
+  setTimeout(() => {
+    document.getElementById('waitlist-form').style.display = 'flex';
+    document.getElementById('waitlist-success').classList.add('hidden');
+    document.getElementById('waitlist-email').value = '';
+  }, 8000);
+}
+
+// IntersectionObserver for scroll animations
+document.addEventListener('DOMContentLoaded',function(){
+  var o=new IntersectionObserver(function(e){e.forEach(function(e){e.isIntersecting&&(e.target.style.opacity='1')})},{threshold:.1});
+  document.querySelectorAll('.animate-slide-up').forEach(function(e){e.style.opacity='0';o.observe(e)});
+});
+</script>
+
+</body>
+</html>
